@@ -23,7 +23,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = "de.flapdoodle.mongodb.embedded.version=6.0.6")
+// MongoDB 6.0 has no build for Ubuntu 24.04, which CI runs on; 8.0 does.
+@TestPropertySource(properties = "de.flapdoodle.mongodb.embedded.version=8.0.12")
 @DataMongoTest
 class CardSummaryProjectionTest {
 
